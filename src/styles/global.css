@@ -130,7 +130,7 @@ html:not(.js) .js-only { display: none; }
 .node::before { content: ''; position: absolute; left: 0; top: 0.35rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--perch); border: 2px solid var(--lake); z-index: 1; }
 .node::after { content: ''; position: absolute; left: calc(0.5rem - 1px); top: 1.35rem; bottom: -0.35rem; border: 0 solid var(--lake); border-left-width: 2px; }
 .node.next::before { background: var(--paper); border-color: var(--deep); }
-.node.next::after, .node:nth-child(3)::after { border-color: var(--deep); border-style: dashed; }
+.node.next::after, .node:nth-child(4)::after { border-color: var(--deep); border-style: dashed; }
 .node:last-child::after { display: none; }
 .node strong { display: block; line-height: 1.5; }
 .node .state { display: block; font-size: 0.9375rem; color: var(--quiet); }

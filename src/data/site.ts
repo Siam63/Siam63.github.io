@@ -103,13 +103,13 @@ export const storeFacts = [
 
 export type Stage = { name: string; state: 'built' | 'next'; detail: string };
 export const vectorflow: Stage[] = [
-  { name: 'FastAPI', state: 'built', detail: 'Accepts uploads and exposes document and status endpoints.' },
-  { name: 'File storage', state: 'built', detail: 'Uploaded files are written to local storage. S3 is planned.' },
-  { name: 'PostgreSQL', state: 'built', detail: 'Stores document metadata and processing status through SQLAlchemy.' },
-  { name: 'Kafka', state: 'next', detail: 'The event producer is written. Connecting it to uploads comes next.' },
-  { name: 'Workers', state: 'next', detail: 'Will extract and chunk PDF, CSV, Excel and JSON files in parallel.' },
-  { name: 'Vector search', state: 'next', detail: 'Will hold embeddings so documents can be searched by meaning.' },
-  { name: 'RAG layer', state: 'next', detail: 'Will answer questions and summarize using the retrieved passages.' },
+  { name: 'FastAPI', state: 'built', detail: 'Accepts uploads and answers right away, while the work happens in the background.' },
+  { name: 'PostgreSQL', state: 'built', detail: 'Saves each document and its event in one transaction, so neither exists without the other.' },
+  { name: 'Kafka', state: 'built', detail: 'Splits events across 8 partitions. Uploads keep working while it is down.' },
+  { name: 'Workers', state: 'built', detail: 'Extract and chunk PDF, CSV, Excel and JSON files in parallel, and recover from crashes.' },
+  { name: 'Embeddings', state: 'next', detail: 'Will turn each chunk into a vector stored in PostgreSQL.' },
+  { name: 'Semantic search', state: 'next', detail: 'Will find passages by meaning instead of exact words.' },
+  { name: 'RAG layer', state: 'next', detail: 'Will answer questions and point to the passages used.' },
 ];
 
 const gh = 'https://github.com/Siam63/';
@@ -127,7 +127,8 @@ export const earlier = [
 export const tools = [
   ['Python', 'RBC, Capgemini, VectorFlow AI'],
   ['FastAPI', 'RBC, VectorFlow AI'],
-  ['Kafka and Redis', 'RBC'],
+  ['Kafka', 'RBC, VectorFlow AI'],
+  ['Redis', 'RBC'],
   ['Agentic AI and OCR', 'RBC'],
   ['Embeddings and semantic search', 'Pocket Retro'],
   ['SQL and PostgreSQL', 'RBC, Jarvis, Capgemini, VectorFlow AI'],
