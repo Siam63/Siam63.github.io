@@ -38,7 +38,7 @@ export const results = [
 export const jobs = [
   {
     company: 'RBC Capital Markets',
-    dates: 'Jan 2025 to present, via FDM Group until Oct 2026',
+    dates: 'Jan 2025 to present',
     roles: [
       { title: 'Lead AI Automation Engineer', dates: 'Jul 2026 to present' },
       { title: 'Data Engineer II, Team Lead', dates: 'Jan 2026 to Jul 2026' },
