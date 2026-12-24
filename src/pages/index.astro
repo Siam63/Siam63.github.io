@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, results, jobs, consoles, storeFacts, vectorflow, earlier, tools, recognition } from '../data/site';
+---
+<Base>
+  <header class="hero" id="top">
+    <canvas class="hero-canvas" id="stream" aria-hidden="true"></canvas>
+    <nav class="nav wrap" aria-label="Main">
+      <a class="nav-name" href="#top">{person.name}</a>
+      <ul>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        {person.resume && <li><a href={person.resume}>Résumé</a></li>}
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hero-copy wrap">
+      <h1>I turn <span>90-minute</span> jobs into <span>15-minute ones.</span></h1>
+      <p>
+        I’m {person.name}, {person.title} at {person.employer} in Toronto. I build the Python services,
+        event pipelines and AI workflows that clear the backlog.
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#projects">See my projects</a>
+        <a class="btn btn-line" href={person.linkedin}>LinkedIn</a>
+        <a class="btn btn-line" href={person.github}>GitHub</a>
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <p class="js-only">
+        <span class="for-mouse">Your cursor is the worker. Move it through the queue.</span>
+        <span class="for-touch">Your finger is the worker. Tap the queue.</span>
+        <span class="count" aria-hidden="true"><b id="count">0</b> records cleared</span>
+      </p>
+      <button class="motion js-only" id="motion" type="button">Pause motion</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap section" id="results">
+      <div class="split">
+        <h2>Same data, 75&nbsp;minutes sooner</h2>
+        <p class="lede">
+          A pipeline at RBC processes millions of data points daily and used to take 90 minutes. I rebuilt it with
+          tighter filtering, in-memory processing and a leaner ETL path. It now takes 15.
+        </p>
+      </div>
+
+      <div class="race" id="race">
+        <div class="race-row">
+          <span class="race-label">Before</span>
+          <div class="race-track"><div class="race-fill race-fill-old"></div></div>
+          <span class="race-time">90 min</span>
+        </div>
+        <div class="race-row">
+          <span class="race-label">After</span>
+          <div class="race-track"><div class="race-fill race-fill-new"></div></div>
+          <span class="race-time">15 min</span>
+        </div>
+        <div class="race-control js-only">
+          <input type="range" id="race-range" min="0" max="90" value="90" step="1" aria-label="Minutes since both jobs started" />
+        </div>
+        <p class="race-says" id="race-says">After 90 minutes, the old job finishes. The new one was done 75 minutes ago.</p>
+      </div>
+
+      <ul class="results">
+        {results.map((r) => (
+          <li>
+            <h3>{r.figure}</h3>
+            <p>{r.what}</p>
+            <p class="quiet">{r.how}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        {jobs.map((job) => (
+          <li class="job">
+            <div class="job-head">
+              <h3>{job.company}</h3>
+              <p class="quiet">{job.dates}</p>
+            </div>
+            <div class="job-body">
+              <ul class="roles">
+                {job.roles.map((role) => (
+                  <li><strong>{role.title}</strong>{role.dates && <span class="quiet">{role.dates}</span>}</li>
+                ))}
+              </ul>
+              <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap"><h2>Projects</h2></div>
+
+      <article class="store wrap">
+        <div class="stage" id="stage">
+          {consoles.map((c, i) => (
+            <img
+              src={i === 0 ? `/consoles/${c.id}.webp` : undefined}
+              data-src={i === 0 ? undefined : `/consoles/${c.id}.webp`}
+              alt={i === 0 ? 'R36S handheld game console, front and back' : ''}
+              width="640" height="656" loading="lazy" decoding="async"
+              class:list={{ on: i === 0 }}
+            />
+          ))}
+          <div class="swatches js-only" role="group" aria-label="Console colour">
+            {consoles.map((c, i) => (
+              <button type="button" aria-label={c.name} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c.hex}`}></button>
+            ))}
+          </div>
+        </div>
+        <div class="store-copy">
+          <h3>Pocket Retro</h3>
+          <p class="lede">
+            My own online store for retro handhelds. I run the business and built the storefront behind it.
+          </p>
+          <dl class="facts">
+            {storeFacts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+          <p class="links">
+            <a href="https://shoppocketretro.com/">Visit the store</a>
+            <a href="https://github.com/Siam63/pocket-retro-commerce">Read the code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="flow wrap">
+        <div class="split">
+          <div>
+            <h3>VectorFlow AI</h3>
+            <p class="links"><a href="https://github.com/Siam63/vectorflow-ai">Read the code</a></p>
+          </div>
+          <p class="lede">
+            A document processing and retrieval platform I’m building in the open. Upload, storage and status
+            tracking work today. Event streaming and AI search are next.
+          </p>
+        </div>
+        <ol class="pipe">
+          {vectorflow.map((s) => (
+            <li class={`node ${s.state}`}>
+              <strong>{s.name}</strong>
+              <span class="state">{s.state === 'built' ? 'Built' : 'Next'}</span>
+              <p>{s.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </article>
+
+      <div class="wrap earlier">
+        <h3>Earlier work</h3>
+        <ul>
+          {earlier.map((p) => (
+            <li>
+              <a href={p.url}>
+                <strong>{p.name}</strong>
+                <span>{p.what}</span>
+                <span class="quiet">{p.stack}</span>
+                <span class="quiet year">{p.year}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="links"><a href={`${person.github}?tab=repositories`}>Browse every repository on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="wrap section about" id="background">
+      <div>
+        <h2>Tools, and where I’ve used them</h2>
+        <dl class="table">
+          {tools.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      </div>
+      <div>
+        <h2>Recognition</h2>
+        <dl class="table">
+          {recognition.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <h2 class="second">Education</h2>
+        <p><strong>BSc, Applied Mathematics and Computer Science</strong></p>
+        <p class="quiet">Toronto Metropolitan University, 2017 to 2022</p>
+        <p class="quiet">Founded the chess club and wrote software for the R3 robotics team.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <canvas class="contact-canvas" id="lake" aria-hidden="true"></canvas>
+    <div class="wrap contact-in">
+      <h2>Have a slow process? Send it my&nbsp;way.</h2>
+      <div class="actions">
+        {person.email && <a class="btn btn-gold" href={`mailto:${person.email}`}>Email me</a>}
+        <a class={`btn ${person.email ? 'btn-line' : 'btn-gold'}`} href={person.linkedin}>Message me on LinkedIn</a>
+        <a class="btn btn-line" href={person.github}>GitHub</a>
+      </div>
+      <p class="fish">
+        Off the clock I’m a competitive angler: Ontario pro in 2023, 2024 and 2026.{' '}
+        <span class="for-mouse js-only">The perch will follow your lure.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

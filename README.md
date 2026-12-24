@@ -1,0 +1,35 @@
+# Portfolio
+
+Personal site of Faiazur Rahman. Static HTML built with Astro and TypeScript, with no client framework and no paid services.
+
+## Run it
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type check, then build to dist/
+npm run preview  # serve the production build
+```
+
+Node 22 or newer.
+
+## Edit it
+
+- All text, dates, projects and links: `src/data/site.ts`
+- Résumé: add `public/resume.pdf`, then set `resume: '/resume.pdf'` in `src/data/site.ts`
+- Email button: copy `.env.example` to `.env` and set `PUBLIC_CONTACT_EMAIL`. For the live site, add a repository variable with the same name.
+
+## Cursor interactions
+
+| Where | What it does | File |
+| --- | --- | --- |
+| Hero | The cursor is a worker that splits a queue into parallel lanes | `src/scripts/stream.ts` |
+| Results | Sweeping the chart moves the clock from 0 to 90 minutes | `src/scripts/main.ts` |
+| Pocket Retro | Sweeping the console changes its colour | `src/scripts/main.ts` |
+| Contact | A school of perch follows the lure | `src/scripts/lake.ts` |
+
+Animation stops off screen, in hidden tabs, when paused, and when the visitor prefers reduced motion. All content is readable without JavaScript.
+
+## Deploy
+
+Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set Pages > Source to GitHub Actions once. The site expects to be served from the root of `siam63.github.io`; for any other address, change `site` (and add `base` for a subfolder) in `astro.config.mjs`.
