@@ -2,7 +2,7 @@
 
 export const person = {
   name: 'Faiazur Rahman',
-  title: 'Lead AI Automation Engineer',
+  title: 'AI Software Engineer',
   employer: 'RBC Capital Markets',
   /** Set PUBLIC_CONTACT_EMAIL in .env (local) or as a repository variable (GitHub). */
   email: (import.meta.env.PUBLIC_CONTACT_EMAIL ?? '') as string,
@@ -40,9 +40,9 @@ export const jobs = [
     company: 'RBC Capital Markets',
     dates: 'Jan 2025 to present',
     roles: [
-      { title: 'Lead AI Automation Engineer', dates: 'Jul 2026 to present' },
-      { title: 'Data Engineer II, Team Lead', dates: 'Jan 2026 to Jul 2026' },
-      { title: 'Data Engineer I', dates: 'Jan 2025 to Jan 2026' },
+      { title: 'AI Software Engineer', dates: 'Oct 2026 to present' },
+      { title: 'Data Engineer (moved to ASG team)', dates: 'Jan 2026 to Oct 2026' },
+      { title: 'Data Engineer', dates: 'Jan 2025 to Jan 2026' },
     ],
     points: [
       'Lead design and delivery of automation platforms for Tax Operations and Capital Markets, from technology selection to production.',
