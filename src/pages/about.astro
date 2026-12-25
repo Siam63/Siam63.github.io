@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Portrait from '../components/Portrait.astro';
+import { glance, recognition } from '../data/site';
+---
+<Base title="About" description="Faiazur Rahman, who goes by Siam, is an AI Software Engineer at RBC Capital Markets, founder of Pocket Retro and a competitive angler.">
+  <header class="page-head" slot="header">
+    <Nav />
+    <div class="wrap page-title about-title">
+      <div>
+        <h1>I’m Faiazur Rahman. <span>I go by Siam.</span></h1>
+        <p>I’m an AI Software Engineer at RBC Capital Markets. I take slow, manual processes and rebuild them as software.</p>
+      </div>
+      <Portrait sizes="(min-width: 48rem) 22rem, 13rem" eager />
+    </div>
+  </header>
+
+  <div class="wrap page-body last two-col">
+    <div class="story">
+      <h2>What I do</h2>
+      <p>
+        I design automation platforms for RBC’s Tax Operations and Capital Markets teams. That covers choosing the
+        technology, building the system, testing it with the business and getting it into production. Most of it is
+        Python, event-driven services and AI.
+      </p>
+      <p>
+        I also mentor seven junior engineers, with weekly code reviews and daily stand-ups, and sit on the AI
+        Engineering Committee.
+      </p>
+
+      <h2>How I got here</h2>
+      <p>
+        I studied applied mathematics and computer science at Toronto Metropolitan University, where I founded the
+        chess club and wrote software for the robotics team. From there I automated reporting for Manulife with
+        Capgemini, built Java services at Jarvis and worked across the stack at Electromech. I joined RBC in January 2025.
+      </p>
+      <p class="links"><a href="/experience/">See my full experience</a></p>
+
+      <h2>Outside my day job</h2>
+      <p>
+        I run Pocket Retro, an online store for retro handhelds. I look after the sourcing, the sales and the
+        storefront code. It passed 150 units sold in its first two months.
+      </p>
+      <p class="links"><a href="/projects/#pocket-retro">See how the store is built</a></p>
+      <p>I’m also a competitive angler, and fished as an Ontario pro in 2023, 2024 and 2026.</p>
+    </div>
+
+    <aside aria-label="Quick facts">
+      <h2>At a glance</h2>
+      <dl class="table">
+        {glance.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <h2 class="second">Recognition</h2>
+      <dl class="table">
+        {recognition.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </aside>
+  </div>
+</Base>

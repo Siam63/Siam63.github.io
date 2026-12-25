@@ -16,6 +16,8 @@ Node 22 or newer.
 ## Edit it
 
 - All text, dates, projects and links: `src/data/site.ts`
+- Pages: `src/pages/` (home, about, experience, projects, 404). The menu is the `pages` list in `src/data/site.ts`
+- Photo: `public/faiazur-rahman-320.webp` and `-800.webp`, square crops of the same image
 - Résumé: replace `public/Faiazur_Rahman_Resume.pdf`
 - Email button: copy `.env.example` to `.env` and set `PUBLIC_CONTACT_EMAIL`. For the live site, add a repository variable with the same name.
 
@@ -26,7 +28,7 @@ Node 22 or newer.
 | Hero | The cursor is a worker that splits a queue into parallel lanes | `src/scripts/stream.ts` |
 | Results | Sweeping the chart moves the clock from 0 to 90 minutes | `src/scripts/main.ts` |
 | Pocket Retro | Sweeping the console changes its colour | `src/scripts/main.ts` |
-| Contact | A school of perch follows the lure | `src/scripts/lake.ts` |
+| Footer, every page | A school of perch follows the lure | `src/scripts/lake.ts` |
 
 Animation stops off screen, in hidden tabs, when paused, and when the visitor prefers reduced motion. All content is readable without JavaScript.
 

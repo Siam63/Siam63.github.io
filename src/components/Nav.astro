@@ -1,0 +1,12 @@
+---
+import { person, pages } from '../data/site';
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<nav class="nav wrap" aria-label="Main">
+  <a class="nav-name" href="/" aria-current={here === '/' ? 'page' : undefined}>{person.name}</a>
+  <ul>
+    {pages.map((p) => <li><a href={p.href} aria-current={here === p.href ? 'page' : undefined}>{p.name}</a></li>)}
+    {person.resume && <li><a href={person.resume}>Résumé</a></li>}
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>

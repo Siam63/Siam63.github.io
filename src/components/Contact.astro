@@ -1,0 +1,20 @@
+---
+import { person } from '../data/site';
+---
+<footer class="contact" id="contact">
+  <canvas class="contact-canvas" id="lake" aria-hidden="true"></canvas>
+  <div class="wrap contact-in">
+    <h2>Have a slow process? Send it my&nbsp;way.</h2>
+    <div class="actions">
+      {person.email && <a class="btn btn-gold" href={`mailto:${person.email}`}>Email me</a>}
+      <a class={`btn ${person.email ? 'btn-line' : 'btn-gold'}`} href={person.linkedin}>Message me on LinkedIn</a>
+      {person.resume && <a class="btn btn-line" href={person.resume}>Résumé (PDF)</a>}
+      <a class="btn btn-line" href={person.github}>GitHub</a>
+    </div>
+    <p class="fish">
+      Off the clock I’m a competitive angler: Ontario pro in 2023, 2024 and 2026.{' '}
+      <span class="for-mouse js-only">The perch will follow your lure.</span>
+    </p>
+    <button class="motion js-only" type="button">Pause motion</button>
+  </div>
+</footer>

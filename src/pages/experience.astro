@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { person, jobs, tools } from '../data/site';
+---
+<Base title="Experience" description="Faiazur Rahman’s experience at RBC Capital Markets, Electromech, Jarvis and Capgemini, with the tools used at each.">
+  <header class="page-head" slot="header">
+    <Nav />
+    <div class="wrap page-title">
+      <h1>Experience</h1>
+      <p>Back-end systems, data pipelines and AI automation, most recently at RBC Capital Markets.</p>
+      {person.resume && (
+        <div class="actions"><a class="btn btn-gold" href={person.resume} download>Download my résumé (PDF)</a></div>
+      )}
+    </div>
+  </header>
+
+  <section class="wrap page-body" aria-label="Roles">
+    <ol class="jobs">
+      {jobs.map((job) => (
+        <li class="job">
+          <div class="job-head">
+            <h2>{job.company}</h2>
+            <p class="quiet">{job.dates}</p>
+          </div>
+          <div class="job-body">
+            <ul class="roles">
+              {job.roles.map((role) => (
+                <li><strong>{role.title}</strong>{role.dates && <span class="quiet">{role.dates}</span>}</li>
+              ))}
+            </ul>
+            <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section last">
+    <h2>Tools, and where I’ve used them</h2>
+    <dl class="table table-wide">
+      {tools.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+    </dl>
+  </section>
+</Base>

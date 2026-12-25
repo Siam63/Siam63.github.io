@@ -2,16 +2,20 @@
 type Listener = (running: boolean) => void;
 const listeners: Listener[] = [];
 const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-let running = !query.matches;
+const KEY = 'motion';
+/** A visitor's choice carries across pages for the rest of the visit. Storage can be blocked, so failures are ignored. */
+const saved = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
+let running = saved() ? saved() === 'on' : !query.matches;
 
 export const isRunning = () => running;
 export const onMotionChange = (fn: Listener) => void listeners.push(fn);
 export function setRunning(next: boolean) {
   if (next === running) return;
   running = next;
+  try { sessionStorage.setItem(KEY, next ? 'on' : 'off'); } catch { /* not essential */ }
   listeners.forEach((fn) => fn(running));
 }
-query.addEventListener?.('change', (e) => setRunning(!e.matches));
+query.addEventListener?.('change', (e) => { if (!saved()) setRunning(!e.matches); });
 
 /** Runs `frame` only while the canvas is on screen, the tab is visible and motion is on. */
 export function loop(canvas: HTMLCanvasElement, frame: (dt: number, t: number) => void) {

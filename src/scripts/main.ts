@@ -5,13 +5,11 @@ import { lake } from './lake';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
 /* Motion switch */
-const toggle = $<HTMLButtonElement>('motion');
-if (toggle) {
-  const paint = () => { toggle.textContent = isRunning() ? 'Pause motion' : 'Play motion'; };
-  toggle.addEventListener('click', () => setRunning(!isRunning()));
-  onMotionChange(paint);
-  paint();
-}
+const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('.motion'));
+const paint = () => toggles.forEach((b) => { b.textContent = isRunning() ? 'Pause motion' : 'Play motion'; });
+toggles.forEach((b) => b.addEventListener('click', () => setRunning(!isRunning())));
+onMotionChange(paint);
+paint();
 
 const streamEl = $<HTMLCanvasElement>('stream');
 if (streamEl) stream(streamEl, $('count'));

@@ -12,6 +12,20 @@ export const person = {
   resume: '/Faiazur_Rahman_Resume.pdf',
 };
 
+/** Pages in the main menu, in order. */
+export const pages = [
+  { name: 'About', href: '/about/' },
+  { name: 'Experience', href: '/experience/' },
+  { name: 'Projects', href: '/projects/' },
+];
+
+export const glance = [
+  ['Based in', 'Greater Toronto Area'],
+  ['Role', 'AI Software Engineer, RBC Capital Markets'],
+  ['Focus', 'Python, event-driven systems, agentic AI'],
+  ['Education', 'BSc, Applied Mathematics and Computer Science, Toronto Metropolitan University, 2022'],
+];
+
 export const results = [
   {
     figure: '20 to 50 a day',
@@ -47,7 +61,7 @@ export const jobs = [
     points: [
       'Lead design and delivery of automation platforms for Tax Operations and Capital Markets, from technology selection to production.',
       'Sit on the AI Engineering Committee and act as the team’s AI Champion, covering initiatives, UAT strategy and production rollouts.',
-      'Architected the agentic email platform and the pipeline work behind the results above.',
+      'Architected the agentic email platform, and rebuilt a daily data pipeline to run in 15 minutes instead of 90.',
       'Mentor 7 junior engineers through weekly code reviews and daily stand-ups, helping them learn the codebase, its tools and the reasons behind its design.',
       'Built AI-assisted extraction for tax forms with the team. OCR and predefined parsing rules guide the model, internal checks validate its output, and business analysts review the results.',
     ],
@@ -73,7 +87,7 @@ export const jobs = [
   {
     company: 'Capgemini, for Manulife',
     dates: 'May 2022 to Nov 2022',
-    roles: [{ title: 'Back-End Software Engineer', dates: '' }],
+    roles: [{ title: 'Software Engineer', dates: '' }],
     points: [
       'Wrote Python automation that saved about 176 engineering hours a year.',
       'Improved SQL query performance by 40% and supported systems at 99.98% uptime.',

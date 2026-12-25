@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { person, consoles, storeFacts, vectorflow, earlier } from '../data/site';
+---
+<Base title="Projects" description="Projects by Faiazur Rahman: Pocket Retro, a headless Shopify store, and VectorFlow AI, a Kafka document pipeline.">
+  <header class="page-head" slot="header">
+    <Nav />
+    <div class="wrap page-title">
+      <h1>Projects</h1>
+      <p>A store I run and a pipeline I built, plus earlier work. The code is on GitHub.</p>
+    </div>
+  </header>
+
+  <div class="page-body last">
+    <article class="store wrap" id="pocket-retro">
+      <div class="stage" id="stage">
+        {consoles.map((c, i) => (
+          <img
+            src={i === 0 ? `/consoles/${c.id}.webp` : undefined}
+            data-src={i === 0 ? undefined : `/consoles/${c.id}.webp`}
+            alt={i === 0 ? 'R36S handheld game console, front and back' : ''}
+            width="640" height="656" loading="lazy" decoding="async"
+            class:list={{ on: i === 0 }}
+          />
+        ))}
+        <div class="swatches js-only" role="group" aria-label="Console colour">
+          {consoles.map((c, i) => (
+            <button type="button" aria-label={c.name} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c.hex}`}></button>
+          ))}
+        </div>
+      </div>
+      <div class="store-copy">
+        <h2>Pocket Retro</h2>
+        <p class="lede">
+          My own online store for retro handhelds. I run the business and built the storefront behind it.
+        </p>
+        <dl class="facts">
+          {storeFacts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+        <p class="links">
+          <a href="https://shoppocketretro.com/">Visit the store</a>
+          <a href="https://github.com/Siam63/pocket-retro-commerce">Read the code</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="flow wrap" id="vectorflow">
+      <div class="split">
+        <div>
+          <h2>VectorFlow AI</h2>
+          <p class="links"><a href="https://github.com/Siam63/vectorflow-ai">Read the code</a></p>
+        </div>
+        <p class="lede">
+          An event-driven document pipeline. Eight workers clear about 90 documents a second on a 4-core machine,
+          and a test that kills a worker mid-run shows every document still finishes. AI search is next.
+        </p>
+      </div>
+      <ol class="pipe">
+        {vectorflow.map((s) => (
+          <li class={`node ${s.state}`}>
+            <strong>{s.name}</strong>
+            <span class="state">{s.state === 'built' ? 'Built' : 'Next'}</span>
+            <p>{s.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </article>
+
+    <div class="wrap earlier">
+      <h2>Earlier work</h2>
+      <ul>
+        {earlier.map((p) => (
+          <li>
+            <a href={p.url}>
+              <strong>{p.name}</strong>
+              <span>{p.what}</span>
+              <span class="quiet">{p.stack}</span>
+              <span class="quiet year">{p.year}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="links"><a href={`${person.github}?tab=repositories`}>Browse every repository on GitHub</a></p>
+    </div>
+  </div>
+</Base>

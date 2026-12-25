@@ -2,10 +2,14 @@
 import '@fontsource-variable/mona-sans/wdth.css';
 import '../styles/global.css';
 import fontUrl from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import Contact from '../components/Contact.astro';
 import { person } from '../data/site';
 
-const title = `${person.name}, ${person.title}`;
-const description =
+interface Props { title?: string; description?: string; noindex?: boolean }
+
+const { noindex = false } = Astro.props;
+const title = Astro.props.title ? `${Astro.props.title} | ${person.name}` : `${person.name}, ${person.title}`;
+const description = Astro.props.description ??
   'AI Software Engineer at RBC Capital Markets in Toronto. Python services, event pipelines and AI automation that cut a 90-minute job to 15.';
 const url = new URL(Astro.url.pathname, Astro.site);
 const schema = {
@@ -16,7 +20,8 @@ const schema = {
   jobTitle: person.title,
   worksFor: { '@type': 'Organization', name: person.employer },
   alumniOf: 'Toronto Metropolitan University',
-  url: url.href,
+  url: new URL('/', Astro.site).href,
+  image: new URL('/faiazur-rahman-800.webp', Astro.site).href,
   sameAs: [person.linkedin, person.github],
 };
 ---
@@ -27,7 +32,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
     <meta name="theme-color" content="#0b2a35" />
@@ -44,6 +49,13 @@ const schema = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <slot />
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Contact />
+    <script>
+      import '../scripts/main';
+    </script>
   </body>
 </html>

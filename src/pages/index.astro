@@ -1,20 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { person, results, jobs, consoles, storeFacts, vectorflow, earlier, tools, recognition } from '../data/site';
+import Nav from '../components/Nav.astro';
+import Portrait from '../components/Portrait.astro';
+import { person, results } from '../data/site';
 ---
 <Base>
-  <header class="hero" id="top">
+  <header class="hero" id="top" slot="header">
     <canvas class="hero-canvas" id="stream" aria-hidden="true"></canvas>
-    <nav class="nav wrap" aria-label="Main">
-      <a class="nav-name" href="#top">{person.name}</a>
-      <ul>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        {person.resume && <li><a href={person.resume}>Résumé</a></li>}
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <Nav />
     <div class="hero-copy wrap">
       <h1>I turn <span>90-minute</span> jobs into <span>15-minute ones.</span></h1>
       <p>
@@ -22,7 +15,7 @@ import { person, results, jobs, consoles, storeFacts, vectorflow, earlier, tools
         event pipelines and AI workflows that clear the backlog.
       </p>
       <div class="actions">
-        <a class="btn btn-gold" href="#projects">See my projects</a>
+        <a class="btn btn-gold" href="/projects/">See my projects</a>
         <a class="btn btn-line" href={person.linkedin}>LinkedIn</a>
         <a class="btn btn-line" href={person.github}>GitHub</a>
       </div>
@@ -33,11 +26,10 @@ import { person, results, jobs, consoles, storeFacts, vectorflow, earlier, tools
         <span class="for-touch">Your finger is the worker. Tap the queue.</span>
         <span class="count" aria-hidden="true"><b id="count">0</b> records cleared</span>
       </p>
-      <button class="motion js-only" id="motion" type="button">Pause motion</button>
+      <button class="motion js-only" type="button">Pause motion</button>
     </div>
   </header>
 
-  <main id="main">
     <section class="wrap section" id="results">
       <div class="split">
         <h2>Same data, 75&nbsp;minutes sooner</h2>
@@ -75,141 +67,33 @@ import { person, results, jobs, consoles, storeFacts, vectorflow, earlier, tools
       </ul>
     </section>
 
-    <section class="wrap section" id="experience">
-      <h2>Experience</h2>
-      <ol class="jobs">
-        {jobs.map((job) => (
-          <li class="job">
-            <div class="job-head">
-              <h3>{job.company}</h3>
-              <p class="quiet">{job.dates}</p>
-            </div>
-            <div class="job-body">
-              <ul class="roles">
-                {job.roles.map((role) => (
-                  <li><strong>{role.title}</strong>{role.dates && <span class="quiet">{role.dates}</span>}</li>
-                ))}
-              </ul>
-              <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap"><h2>Projects</h2></div>
-
-      <article class="store wrap">
-        <div class="stage" id="stage">
-          {consoles.map((c, i) => (
-            <img
-              src={i === 0 ? `/consoles/${c.id}.webp` : undefined}
-              data-src={i === 0 ? undefined : `/consoles/${c.id}.webp`}
-              alt={i === 0 ? 'R36S handheld game console, front and back' : ''}
-              width="640" height="656" loading="lazy" decoding="async"
-              class:list={{ on: i === 0 }}
-            />
-          ))}
-          <div class="swatches js-only" role="group" aria-label="Console colour">
-            {consoles.map((c, i) => (
-              <button type="button" aria-label={c.name} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${c.hex}`}></button>
-            ))}
-          </div>
-        </div>
-        <div class="store-copy">
-          <h3>Pocket Retro</h3>
-          <p class="lede">
-            My own online store for retro handhelds. I run the business and built the storefront behind it.
-          </p>
-          <dl class="facts">
-            {storeFacts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-          </dl>
-          <p class="links">
-            <a href="https://shoppocketretro.com/">Visit the store</a>
-            <a href="https://github.com/Siam63/pocket-retro-commerce">Read the code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="flow wrap">
-        <div class="split">
-          <div>
-            <h3>VectorFlow AI</h3>
-            <p class="links"><a href="https://github.com/Siam63/vectorflow-ai">Read the code</a></p>
-          </div>
-          <p class="lede">
-            An event-driven document pipeline. Eight workers clear about 90 documents a second on a 4-core machine,
-            and a test that kills a worker mid-run shows every document still finishes. AI search is next.
-          </p>
-        </div>
-        <ol class="pipe">
-          {vectorflow.map((s) => (
-            <li class={`node ${s.state}`}>
-              <strong>{s.name}</strong>
-              <span class="state">{s.state === 'built' ? 'Built' : 'Next'}</span>
-              <p>{s.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </article>
-
-      <div class="wrap earlier">
-        <h3>Earlier work</h3>
-        <ul>
-          {earlier.map((p) => (
-            <li>
-              <a href={p.url}>
-                <strong>{p.name}</strong>
-                <span>{p.what}</span>
-                <span class="quiet">{p.stack}</span>
-                <span class="quiet year">{p.year}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="links"><a href={`${person.github}?tab=repositories`}>Browse every repository on GitHub</a></p>
-      </div>
-    </section>
-
-    <section class="wrap section about" id="background">
-      <div>
-        <h2>Tools, and where I’ve used them</h2>
-        <dl class="table">
-          {tools.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-        </dl>
-      </div>
-      <div>
-        <h2>Recognition</h2>
-        <dl class="table">
-          {recognition.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-        </dl>
-        <h2 class="second">Education</h2>
-        <p><strong>BSc, Applied Mathematics and Computer Science</strong></p>
-        <p class="quiet">Toronto Metropolitan University, 2017 to 2022</p>
-        <p class="quiet">Founded the chess club and wrote software for the R3 robotics team.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="contact" id="contact">
-    <canvas class="contact-canvas" id="lake" aria-hidden="true"></canvas>
-    <div class="wrap contact-in">
-      <h2>Have a slow process? Send it my&nbsp;way.</h2>
-      <div class="actions">
-        {person.email && <a class="btn btn-gold" href={`mailto:${person.email}`}>Email me</a>}
-        <a class={`btn ${person.email ? 'btn-line' : 'btn-gold'}`} href={person.linkedin}>Message me on LinkedIn</a>
-        {person.resume && <a class="btn btn-line" href={person.resume}>Résumé (PDF)</a>}
-        <a class="btn btn-line" href={person.github}>GitHub</a>
-      </div>
-      <p class="fish">
-        Off the clock I’m a competitive angler: Ontario pro in 2023, 2024 and 2026.{' '}
-        <span class="for-mouse js-only">The perch will follow your lure.</span>
+  <section class="wrap section intro">
+    <Portrait sizes="(min-width: 48rem) 18rem, 11rem" />
+    <div>
+      <h2>The person behind it</h2>
+      <p class="lede">
+        I go by Siam. I build automation at RBC, mentor seven junior engineers, and run my own online store
+        on code I wrote.
       </p>
+      <p class="links"><a href="/about/">More about me</a><a href="/experience/">My experience</a></p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    import '../scripts/main';
-  </script>
+  <section class="wrap section last">
+    <h2>Two projects you can open up</h2>
+    <div class="picks">
+      <a class="pick" href="/projects/#pocket-retro">
+        <span class="pick-art"><img src="/consoles/purple.webp" alt="" width="640" height="656" loading="lazy" decoding="async" /></span>
+        <h3>Pocket Retro</h3>
+        <p class="quiet">My retro handheld store. Headless Shopify on Cloudflare, with search that runs in the visitor’s browser.</p>
+      </a>
+      <a class="pick" href="/projects/#vectorflow">
+        <span class="pick-art pick-lanes" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => <i style={`--w:${[78, 94, 62, 88, 71, 97, 66, 84][i]}%`}></i>)}
+        </span>
+        <h3>VectorFlow AI</h3>
+        <p class="quiet">A Kafka document pipeline. Eight parallel workers clear about 90 documents a second.</p>
+      </a>
+    </div>
+  </section>
 </Base>
