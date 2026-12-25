@@ -232,7 +232,19 @@ main:focus { outline: none; box-shadow: none; }
 .contact-in { position: relative; padding-top: clamp(5rem, 11vw, 9rem); padding-bottom: 2.5rem; }
 .contact h2 { font-size: clamp(2.1rem, 4.8vw, 4rem); max-width: 15ch; }
 .contact .motion { margin-top: 0.5rem; font-size: 0.9375rem; color: #c3d6da; }
-.fish { margin-top: clamp(6rem, 14vw, 11rem); color: #c3d6da; max-width: 46rem; }
+.water { height: clamp(13rem, 20vw, 17rem); }
+.catch { display: grid; gap: 1.5rem var(--gap); align-items: center; margin-bottom: 2rem; color: #c3d6da; }
+.catch svg { display: block; width: 100%; max-width: 25rem; }
+.catch h3 { color: #fff; margin-bottom: 0.5rem; }
+.catch p { max-width: 34rem; }
+.catch p + p { margin-top: 0.75rem; }
+.bass { fill: #c9dadd; }
+.bass-line { fill: none; stroke: var(--lake); stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.bass-eye { fill: var(--lake); }
+.bass-ruler { fill: none; stroke: var(--perch); stroke-width: 0.6; }
+.bass-weight, .bass-length { font-weight: 680; font-stretch: 112%; }
+.bass-weight { fill: var(--lake); font-size: 8.5px; }
+.bass-length { fill: #fff; font-size: 7px; }
 
 @media (min-width: 48rem) {
   .results { grid-template-columns: 1fr 1fr; }
@@ -243,6 +255,7 @@ main:focus { outline: none; box-shadow: none; }
   .two-col { grid-template-columns: 1.25fr 1fr; }
   .about-title { grid-template-columns: 1fr auto; }
   .about-title .portrait { width: clamp(16rem, 27vw, 22rem); }
+  .catch { grid-template-columns: minmax(18rem, 25rem) 1fr; }
   .intro { grid-template-columns: auto 1fr; }
   .intro .portrait { width: clamp(13rem, 22vw, 18rem); }
   .picks { grid-template-columns: 1fr 1fr; }
@@ -271,5 +284,6 @@ main:focus { outline: none; box-shadow: none; }
 @media print {
   canvas, .band::before, .theme-dock, .hero-foot, .swatches, .race-control { display: none; }
   .hero, .page-head, .contact { min-height: 0; background: none; color: #000; }
-  .hero-copy p, .page-title p, .fish { color: #000; }
+  .hero-copy p, .page-title p, .catch, .catch h3 { color: #000; }
+  .water { height: 2rem; }
 }

@@ -1,5 +1,6 @@
 ---
 import { person } from '../data/site';
+import { largemouth as bass } from '../data/fish';
 ---
 <footer class="contact band" id="contact">
   <canvas class="contact-canvas" id="lake" aria-hidden="true"></canvas>
@@ -11,10 +12,30 @@ import { person } from '../data/site';
       <a class="btn btn-line" href="/resume/">Résumé</a>
       <a class="btn btn-line" href={person.github}>GitHub</a>
     </div>
-    <p class="fish">
-      Off the clock I’m a competitive angler: Ontario pro in 2023, 2024 and 2026.{' '}
-      <span class="for-mouse js-only">The perch will follow your lure.</span>
-    </p>
+    <div class="water" aria-hidden="true"></div>
+    <div class="catch">
+      <svg viewBox="-54 -26 108 62" role="img" aria-label="Silhouette of a largemouth bass, 23.5 inches long and 7.14 pounds">
+        <g transform="scale(-1 1)">
+          <path class="bass" d={bass.tail} /><path class="bass" d={bass.fins} /><path class="bass" d={bass.body} />
+          <path class="bass-line" d="M47.5-2L33.5 4.2L29.5 3.6M25.5-10.6C20.5-5 20.5 5 26 11.4M-9-12L-24-7.6M17-13.2L-8-12.4M-32-4.6L-32 4.6M13 13.4L1.5 13.2M-13 10.2L-26 6.4" />
+          <circle class="bass-eye" cx={bass.eye[0]} cy={bass.eye[1]} r={bass.eye[2]} />
+        </g>
+        <text class="bass-weight" x="4" y="3" text-anchor="middle">7.14 lb</text>
+        <path class="bass-ruler" d="M-50 24V31M50 24V31M-50 27.5H-14M14 27.5H50" />
+        <text class="bass-length" x="0" y="30" text-anchor="middle">23.5″</text>
+      </svg>
+      <div>
+        <h3>Fun fact</h3>
+        <p>
+          My largest bass measured 23.5″ and weighed 7.14&nbsp;lb, a top 10 catch in Ontario lakes for 2022–2023.
+          I’ve also fished as an Ontario pro in 2023, 2024 and 2026.
+        </p>
+        <p class="js-only">
+          <span class="for-mouse">Hold your cursor still in the water and something will bite.</span>
+          <span class="for-touch">Tap the water, wait a moment, and something will bite.</span>
+        </p>
+      </div>
+    </div>
     <button class="motion js-only" type="button">Pause motion</button>
   </div>
 </footer>

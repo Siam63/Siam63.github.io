@@ -28,7 +28,7 @@ Node 22 or newer.
 | Hero | The cursor is a worker that splits a queue into parallel lanes | `src/scripts/stream.ts` |
 | Results | Sweeping the chart moves the clock from 0 to 90 minutes | `src/scripts/main.ts` |
 | Pocket Retro | Sweeping the console changes its colour | `src/scripts/main.ts` |
-| Footer, every page | A school of perch follows the lure | `src/scripts/lake.ts` |
+| Footer, every page | Bass, perch and bluegill follow the lure, and one bites if you hold it still | `src/scripts/lake.ts` |
 
 Animation stops off screen, in hidden tabs, when paused, and when the visitor prefers reduced motion. All content is readable without JavaScript.
 
