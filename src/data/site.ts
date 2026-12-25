@@ -41,7 +41,7 @@ export const jobs = [
     dates: 'Jan 2025 to present',
     roles: [
       { title: 'AI Software Engineer', dates: 'Oct 2026 to present' },
-      { title: 'Data Engineer (moved to ASG team)', dates: 'Jan 2026 to Oct 2026' },
+      { title: 'Data Engineer | ASG', dates: 'Jan 2026 to Oct 2026' },
       { title: 'Data Engineer', dates: 'Jan 2025 to Jan 2026' },
     ],
     points: [
