@@ -86,14 +86,15 @@ html:not(.js) .js-only { display: none; }
 .hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .hero > .wrap { position: relative; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-.theme { width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.7rem -0.5rem 0; padding: 0.7rem; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-.theme:hover { background: rgba(201, 218, 221, 0.16); }
+.theme-dock { position: fixed; top: 1.3rem; left: 0; right: 0; z-index: 5; pointer-events: none; }
+.theme { display: block; width: 2.75rem; height: 2.75rem; margin-left: auto; padding: 0.7rem; border: 1px solid rgba(201, 218, 221, 0.35); border-radius: 50%; background: var(--lake); color: #fff; cursor: pointer; pointer-events: auto; }
+.theme:hover { background: #17404d; border-color: #fff; }
 .theme svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme .moon, [data-theme='dark'] .theme .sun { display: block; }
 .theme .sun, [data-theme='dark'] .theme .moon { display: none; }
 .nav-name { margin-right: auto; }
 .nav-name { font-weight: 680; font-stretch: 112%; font-size: 1.1875rem; text-decoration: none; }
-.nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.nav ul { margin-right: 4.25rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
 .nav li a { display: inline-block; padding: 0.3rem 0; text-decoration: none; }
 .nav li a[aria-current] { box-shadow: 0 2px 0 var(--perch); }
 .nav li a:hover { text-decoration: underline; }
@@ -255,7 +256,8 @@ main:focus { outline: none; box-shadow: none; }
   .node::after { left: 1rem; right: 0; top: calc(0.5rem - 1px); bottom: auto; border-width: 2px 0 0; }
 }
 @media (max-width: 47.99rem) {
-  .nav ul { order: 1; width: 100%; gap: 0 0.8rem; font-size: 0.875rem; }
+  .theme-dock { top: 1.05rem; }
+  .nav ul { width: 100%; margin-right: 0; gap: 0 0.8rem; font-size: 0.875rem; }
   .hero { min-height: 48rem; }
   .actions { gap: 0.5rem; }
   .btn { padding: 0.7rem 0.75rem; font-size: 1rem; }
@@ -267,7 +269,7 @@ main:focus { outline: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media print {
-  canvas, .band::before, .theme, .hero-foot, .swatches, .race-control { display: none; }
+  canvas, .band::before, .theme-dock, .hero-foot, .swatches, .race-control { display: none; }
   .hero, .page-head, .contact { min-height: 0; background: none; color: #000; }
   .hero-copy p, .page-title p, .fish { color: #000; }
 }

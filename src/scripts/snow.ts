@@ -30,10 +30,10 @@ export function snow(canvas: HTMLCanvasElement) {
 
   function reset() {
     ({ w, h } = fit(canvas, ctx));
-    const n = Math.round(Math.min(150, Math.max(40, (w * h) / 10000)));
+    const n = Math.round(Math.min(45, Math.max(14, (w * h) / 32000)));
     flakes = Array.from({ length: n }, () => {
       const depth = 0.3 + 0.7 * Math.random() ** 1.6;
-      return { x: Math.random() * w, y: Math.random() * h, r: 1.4 + depth * 3.4, depth, phase: Math.random() * 6.28 };
+      return { x: Math.random() * w, y: Math.random() * h, r: 1.4 + depth * 2.8, depth, phase: Math.random() * 6.28 };
     });
   }
 
@@ -43,7 +43,7 @@ export function snow(canvas: HTMLCanvasElement) {
     scroll = window.scrollY;
     const span = h + 20;
     for (const f of flakes) {
-      f.y += (16 + 34 * f.depth) * dt - moved * f.depth * 0.6;
+      f.y += (10 + 22 * f.depth) * dt - moved * f.depth * 0.6;
       f.x += (Math.sin(t * 0.6 + f.phase) * 11 + 5) * f.depth * dt;
       f.y = ((((f.y + 10) % span) + span) % span) - 10;
       if (f.x > w + 6) f.x = -6;
@@ -58,7 +58,7 @@ export function snow(canvas: HTMLCanvasElement) {
     const areas = bands.map((el) => el.getBoundingClientRect());
     for (const f of flakes) {
       const onBand = areas.some((r) => f.y > r.top && f.y < r.bottom);
-      const alpha = (0.25 + f.depth * 0.6) * (onBand ? 1 : dim);
+      const alpha = (0.12 + f.depth * 0.33) * (onBand ? 1 : dim);
       if (!alpha) continue;
       ctx.globalAlpha = alpha;
       ctx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
