@@ -32,6 +32,12 @@ Node 22 or newer.
 
 Animation stops off screen, in hidden tabs, when paused, and when the visitor prefers reduced motion. All content is readable without JavaScript.
 
+## Themes and snow
+
+Dark is the default. The button in the menu switches to light, and the choice is kept in the visitor's browser. Colours for both themes are at the top of `src/styles/global.css`.
+
+Snow stops on March 1, 2027. The date is `ENDS` in `src/scripts/snow.ts`.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set Pages > Source to GitHub Actions once. The site expects to be served from the root of `siam63.github.io`; for any other address, change `site` (and add `base` for a subfolder) in `astro.config.mjs`.

@@ -1,8 +1,27 @@
 import { isRunning, onMotionChange, setRunning } from './motion';
 import { stream } from './stream';
 import { lake } from './lake';
+import { snow } from './snow';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+/* Light and dark themes: dark unless the visitor has chosen light */
+const root = document.documentElement;
+const themeButton = document.querySelector<HTMLButtonElement>('.theme');
+const setTheme = (theme: string) => {
+  root.dataset.theme = theme;
+  themeButton?.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+};
+setTheme(root.dataset.theme || 'dark');
+themeButton?.addEventListener('click', () => {
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', root.dataset.theme!); } catch { /* not essential */ }
+});
+// The Back button can restore a page as it was before the theme changed.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  try { setTheme(localStorage.getItem('theme') || 'dark'); } catch { /* not essential */ }
+});
 
 /* Motion switch */
 const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('.motion'));
@@ -13,6 +32,8 @@ paint();
 
 const streamEl = $<HTMLCanvasElement>('stream');
 if (streamEl) stream(streamEl, $('count'));
+const snowEl = $<HTMLCanvasElement>('snow');
+if (snowEl) snow(snowEl);
 const lakeEl = $<HTMLCanvasElement>('lake');
 if (lakeEl) lake(lakeEl);
 

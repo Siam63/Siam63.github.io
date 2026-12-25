@@ -26,7 +26,7 @@ const schema = {
 };
 ---
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-CA" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,10 +44,15 @@ const schema = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Runs before first paint, so a saved light theme never flashes dark.
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     <a class="skip" href="#main">Skip to content</a>
     <slot name="header" />
     <main id="main" tabindex="-1">
