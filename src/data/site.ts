@@ -16,7 +16,7 @@ export const results = [
   {
     figure: '20 to 50 a day',
     what: 'Growth in automated processes running daily.',
-    how: 'A team-built agentic AI and RAG process, with FastAPI, Kafka and Redis.',
+    how: 'A team-built agentic AI process, with FastAPI, Kafka and Redis.',
   },
   {
     figure: '400% more',
@@ -66,7 +66,7 @@ export const jobs = [
     dates: 'Apr 2023 to Oct 2023',
     roles: [{ title: 'Software Development Engineer', dates: '' }],
     points: [
-      'Built REST services with Java, JDBC, PostgreSQL and Docker, using AWS (EC2 and S3) and GCP.',
+      'Built REST services with Java, JDBC, PostgreSQL and Docker, using AWS (EC2 and S3) and GCP (virtual machines and SQL databases).',
       'Reduced defect rates by 30% through unit testing, debugging and backend improvements.',
     ],
   },
@@ -130,7 +130,7 @@ export const tools = [
   ['FastAPI', 'RBC, VectorFlow AI'],
   ['Kafka', 'RBC, VectorFlow AI'],
   ['Redis', 'RBC'],
-  ['Agentic AI, RAG and OCR', 'RBC'],
+  ['Agentic AI and OCR', 'RBC'],
   ['Embeddings and semantic search', 'Pocket Retro'],
   ['SQL and PostgreSQL', 'RBC, Jarvis, Capgemini, VectorFlow AI'],
   ['JavaScript', 'Pocket Retro, Electromech'],
