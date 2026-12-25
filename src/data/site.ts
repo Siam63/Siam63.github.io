@@ -8,7 +8,7 @@ export const person = {
   email: (import.meta.env.PUBLIC_CONTACT_EMAIL ?? '') as string,
   linkedin: 'https://www.linkedin.com/in/siam-r/',
   github: 'https://github.com/Siam63',
-  /** A PDF in /public. Leave blank to hide the résumé links. */
+  /** A PDF in /public. After replacing it, also refresh the page image (see README). */
   resume: '/Faiazur_Rahman_Resume.pdf',
 };
 
@@ -17,6 +17,7 @@ export const pages = [
   { name: 'About', href: '/about/' },
   { name: 'Experience', href: '/experience/' },
   { name: 'Projects', href: '/projects/' },
+  { name: 'Résumé', href: '/resume/' },
 ];
 
 export const glance = [

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { person } from '../data/site';
+---
+<Base title="Résumé" description="Résumé of Faiazur Rahman, AI Software Engineer at RBC Capital Markets. View it here or download the PDF.">
+  <header class="page-head" slot="header">
+    <Nav />
+    <div class="wrap page-title">
+      <h1>Résumé</h1>
+      <p>One page, up to date. The PDF has selectable text and working links.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href={person.resume} download>Download PDF</a>
+        <a class="btn btn-line" href={person.resume}>Open PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap page-body last">
+    <a class="sheet" href={person.resume}>
+      <img
+        src="/resume-1800.webp"
+        srcset="/resume-900.webp 900w, /resume-1800.webp 1800w"
+        sizes="(min-width: 64rem) 58rem, 92vw"
+        width="1800" height="2329" decoding="async"
+        alt="Résumé of Faiazur Rahman. Opens the PDF, which has the full text."
+      />
+    </a>
+    <p class="sheet-note">Prefer to read it as a web page? <a href="/experience/">See my experience</a>.</p>
+  </div>
+</Base>

@@ -170,6 +170,11 @@ main:focus { outline: none; box-shadow: none; }
 
 .about-title h1 span { display: block; }
 
+/* Résumé */
+.sheet { display: block; max-width: 58rem; margin: 0 auto; border: 1px solid var(--rule); background: #fff; }
+.sheet img { width: 100%; }
+.sheet-note { max-width: 58rem; margin: 1.25rem auto 0; }
+
 /* Home previews */
 .intro { display: grid; gap: 1.75rem var(--gap); align-items: center; }
 .intro .portrait { width: 11rem; }

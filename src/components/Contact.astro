@@ -8,7 +8,7 @@ import { person } from '../data/site';
     <div class="actions">
       {person.email && <a class="btn btn-gold" href={`mailto:${person.email}`}>Email me</a>}
       <a class={`btn ${person.email ? 'btn-line' : 'btn-gold'}`} href={person.linkedin}>Message me on LinkedIn</a>
-      {person.resume && <a class="btn btn-line" href={person.resume}>Résumé (PDF)</a>}
+      <a class="btn btn-line" href="/resume/">Résumé</a>
       <a class="btn btn-line" href={person.github}>GitHub</a>
     </div>
     <p class="fish">
