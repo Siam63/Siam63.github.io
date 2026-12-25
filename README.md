@@ -16,7 +16,7 @@ Node 22 or newer.
 ## Edit it
 
 - All text, dates, projects and links: `src/data/site.ts`
-- Résumé: add `public/resume.pdf`, then set `resume: '/resume.pdf'` in `src/data/site.ts`
+- Résumé: replace `public/Faiazur_Rahman_Resume.pdf`
 - Email button: copy `.env.example` to `.env` and set `PUBLIC_CONTACT_EMAIL`. For the live site, add a repository variable with the same name.
 
 ## Cursor interactions

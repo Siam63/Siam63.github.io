@@ -175,8 +175,8 @@ html:not(.js) .js-only { display: none; }
   .node::after { left: 1rem; right: 0; top: calc(0.5rem - 1px); bottom: auto; border-width: 2px 0 0; }
 }
 @media (max-width: 47.99rem) {
-  .nav ul { gap: 0.25rem 1.1rem; font-size: 0.9375rem; }
-  .hero { min-height: 47rem; }
+  .nav ul { gap: 0 0.8rem; font-size: 0.875rem; }
+  .hero { min-height: 48rem; }
   .actions { gap: 0.5rem; }
   .btn { padding: 0.7rem 0.75rem; font-size: 1rem; }
   .race-row { grid-template-columns: 1fr auto; gap: 0.25rem; }

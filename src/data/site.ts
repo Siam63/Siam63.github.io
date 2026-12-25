@@ -8,15 +8,15 @@ export const person = {
   email: (import.meta.env.PUBLIC_CONTACT_EMAIL ?? '') as string,
   linkedin: 'https://www.linkedin.com/in/siam-r/',
   github: 'https://github.com/Siam63',
-  /** Put a PDF in /public and set this to '/resume.pdf' to show a résumé link. */
-  resume: '',
+  /** A PDF in /public. Leave blank to hide the résumé links. */
+  resume: '/Faiazur_Rahman_Resume.pdf',
 };
 
 export const results = [
   {
     figure: '20 to 50 a day',
     what: 'Growth in automated processes running daily.',
-    how: 'A team-built agentic AI process, with FastAPI, Kafka and Redis.',
+    how: 'A team-built agentic AI and RAG process, with FastAPI, Kafka and Redis.',
   },
   {
     figure: '400% more',
@@ -48,7 +48,8 @@ export const jobs = [
       'Lead design and delivery of automation platforms for Tax Operations and Capital Markets, from technology selection to production.',
       'Sit on the AI Engineering Committee and act as the team’s AI Champion, covering initiatives, UAT strategy and production rollouts.',
       'Architected the agentic email platform and the pipeline work behind the results above.',
-      'Co-developed Python and OCR pipelines that extract, validate and reconcile data from regulatory documents.',
+      'Mentor 7 junior engineers through weekly code reviews and daily stand-ups, helping them learn the codebase, its tools and the reasons behind its design.',
+      'Built AI-assisted extraction for tax forms with the team. OCR and predefined parsing rules guide the model, internal checks validate its output, and business analysts review the results.',
     ],
   },
   {
@@ -65,7 +66,7 @@ export const jobs = [
     dates: 'Apr 2023 to Oct 2023',
     roles: [{ title: 'Software Development Engineer', dates: '' }],
     points: [
-      'Built REST services with Java, JDBC and PostgreSQL in Docker.',
+      'Built REST services with Java, JDBC, PostgreSQL and Docker, using AWS (EC2 and S3) and GCP.',
       'Reduced defect rates by 30% through unit testing, debugging and backend improvements.',
     ],
   },
@@ -129,7 +130,7 @@ export const tools = [
   ['FastAPI', 'RBC, VectorFlow AI'],
   ['Kafka', 'RBC, VectorFlow AI'],
   ['Redis', 'RBC'],
-  ['Agentic AI and OCR', 'RBC'],
+  ['Agentic AI, RAG and OCR', 'RBC'],
   ['Embeddings and semantic search', 'Pocket Retro'],
   ['SQL and PostgreSQL', 'RBC, Jarvis, Capgemini, VectorFlow AI'],
   ['JavaScript', 'Pocket Retro, Electromech'],
@@ -137,6 +138,7 @@ export const tools = [
   ['Java', 'Jarvis'],
   ['MongoDB', 'Electromech, Trading card store'],
   ['Docker', 'Jarvis, VectorFlow AI'],
+  ['AWS and GCP', 'Jarvis'],
   ['Cloudflare Workers and D1', 'Pocket Retro'],
 ];
 
